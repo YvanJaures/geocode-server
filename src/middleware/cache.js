@@ -25,7 +25,6 @@ getRedis()
 export async function cacheMiddleware(req, res, next) {
   if(!redis) return next();
   const key = process.env.RENDER_URL+req.originalUrl;
-  console.log(key)
   const cached = await redis.get(key);
   if (cached){
     return res.status(200).json(JSON.parse(cached));
@@ -34,6 +33,5 @@ export async function cacheMiddleware(req, res, next) {
 }
 export const setCache= async (key,data) => {
   if(!redis) return
-  console.log('setting')
   await redis.set(key, JSON.stringify(data),{EX: 259200}); // 72 heures
 };

@@ -10,6 +10,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(helmet())
+app.use(cors({
+  origin:["http://localhost:5015","http://localhost:3000","https://emy-ca.vercel.app"],
+  methods:['GET'],
+  allowedHeaders:['access_key','Content-Type']
+}))
 app.use(compression())
 app.use(json());
 

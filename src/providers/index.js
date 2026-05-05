@@ -46,7 +46,7 @@ async function autocompleteWithFallback(query) {
         return results;
       }
     } catch (err) {
-      errors.push(`${name}: ${err.message}`);
+      errors.push(`${err.message}`);
     }
   }
 

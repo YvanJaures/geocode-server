@@ -3,7 +3,7 @@ import {cacheMiddleware} from '../middleware/cache.js';
 import provider from '../providers/index.js';
 import { RateLimiting } from '../middleware/rateLimiting.js';
 import { verifyKey } from '../middleware/validate.js';
-const { geocodeWithFallback, reverseWithFallback } = provider;
+const { geocodeWithFallback, reverseWithFallback,autocompleteWithFallback } = provider;
 
 const router =Router();
 
@@ -34,5 +34,19 @@ router.get('/reverse',verifyKey, limiter, cacheMiddleware, async (req, res) => {
     res.status(502).json({ error: err.message });
   }
 });
+// GET /api/autocomplete?q=Tour
+router.get('/autocomplete', limiter, cacheMiddleware, async (req, res) => {
+  const { q } = req.query;
 
+  if (!q || q.length < 2) {
+    return res.status(400).json({ error: 'Minimum 2 caractères' });
+  }
+
+  try {
+    const results = await autocompleteWithFallback(q);
+    res.status(200).json(results)
+  } catch (err) {
+    res.status(502).json({ error: err.message });
+  }
+});
 export default router;

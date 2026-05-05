@@ -43,7 +43,7 @@ async function autocompleteWithFallback(query) {
       if (results && results.length > 0) {
         const resultsName=results.map((res)=>{ return res.displayName})
         setCache(autocompleteLink,resultsName)
-        return results;
+        return resultsName;
       }
     } catch (err) {
       errors.push(`${err.message}`);
